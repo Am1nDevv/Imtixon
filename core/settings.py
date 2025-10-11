@@ -1,16 +1,19 @@
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+load_dotenv()
+from environs import Env
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+env = Env()
+env.read_env()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-d1g_pk*j(w2t6%v*9e)tz66#3sd+1sh)$$tpa+bo9xi!)!89yk'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+
+DEBUG = env.bool('DEBUG', default=False)
+
 
 ALLOWED_HOSTS = ["*"]
 
@@ -24,7 +27,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'import_export',
-    # app
     "Imtixon",
 
 ]
